@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Richar — مرباهای خانگی</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;700&display=swap" rel="stylesheet">
+  <!-- اضافه کردن فونت آوسام برای آیکون -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    :root{
+      --accent:#d35400;
+      --muted:#6b6b6b;
+      --bg:#a8d5ba;
+      --card:#ffffff;
+      font-family: 'Vazirmatn', system-ui;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:#222}
+    header{background:linear-gradient(90deg,#ffefd5, #fff1e6);padding:28px 20px;border-bottom:1px solid rgba(0,0,0,0.04)}
+    .container{max-width:1100px;margin:0 auto}
+    .brand{display:flex;align-items:center;gap:14px}
+    .logo{width:64px;height:64px;border-radius:12px;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:20px;box-shadow:0 6px 18px rgba(211,84,0,0.12)}
+    h1{margin:0;font-size:22px}
+    p.lead{margin:6px 0 0;color:var(--muted)}
+
+    .hero{display:flex;gap:24px;align-items:center;padding:36px 0}
+    .hero-text{flex:1}
+    .cta{margin-top:18px}
+    .btn{background:var(--accent);border:none;color:#fff;padding:12px 18px;border-radius:10px;font-weight:600;cursor:pointer;transition: transform 0.2s, box-shadow 0.2s;}
+    .btn:hover{transform: translateY(-3px); box-shadow:0 6px 18px rgba(0,0,0,0.2);}
+
+    .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:18px 0}
+    .card{background:var(--card);padding:16px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,0.06);display:flex;flex-direction:column;gap:12px;opacity:0;transform:translateY(20px);transition:all 0.6s ease;}
+    .card.show{opacity:1;transform:translateY(0);}
+    .img{height:160px;border-radius:10px;background-size:cover;background-position:center}
+    .title{font-weight:700}
+    .price{font-size:18px;color:var(--accent);font-weight:700}
+    .actions{margin-top:auto;display:flex;gap:8px}
+
+    .reviews{margin-top:30px;padding:20px;background:#fff;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+    .review{margin-bottom:14px;border-bottom:1px solid #eee;padding-bottom:8px;opacity:0;transform:translateY(10px);transition:all 0.6s ease;}
+    .review.show{opacity:1;transform:translateY(0);}
+    
+    .clock{font-size:22px;font-weight:700;margin-top:20px;text-align:center;}
+
+    footer {
+      padding:24px 20px;
+      margin-top:20px;
+      color:var(--muted);
+      font-size:14px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap:8px;
+    }
+    @media (max-width:700px){.hero{flex-direction:column;align-items:flex-start}.logo{width:56px;height:56px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="brand">
+        <div class="logo">R</div>
+        <div>
+          <h1>Richar — مرباهای دست‌ساز</h1>
+          <p class="lead">طعمِ خانه؛ طبیعی، تازه و بدون نگهدارنده</p>
+          <div class="clock" id="clock">00:00:00</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-text">
+        <h2>مرباهای اختصاصی Richar</h2>
+        <p class="lead">تهیه‌شده از میوه‌های تازه و دستورپخت سنتی. مناسب برای صبحانه یا هدیه دادن.</p>
+        <div class="cta">
+          <button class="btn" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">مشاهده محصولات</button>
+        </div>
+      </div>
+      <div style="width:320px;">
+        <img src="img/rech.jpg" alt="مربا" style="width:100%;border-radius:12px;box-shadow:0 8px 22px rgba(0,0,0,0.08)">
+      </div>
+    </section>
+
+    <section id="products">
+      <h3>محصولات</h3>
+      <div class="products">
+        <div class="card">
+          <div class="img" style="background-image:url('img/mor.jpg')"></div>
+          <div class="title">مربای شلیل</div>
+          <div class="price">500,000 تومان — شیشه 900 گرم</div>
+          <div class="actions">
+            <button class="btn" onclick="addToCart('مربای شلیل',500000)">افزودن به سبد</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="img" style="background-image:url('img/mor2.jpg')"></div>
+          <div class="title">مربای سیب</div>
+          <div class="price">450,000 تومان — شیشه 900 گرم</div>
+          <div class="actions">
+            <button class="btn" onclick="addToCart('مربای سیب',450000)">افزودن به سبد</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="img" style="background-image:url('img/mor1..jpg')"></div>
+          <div class="title">مربای انجیر</div>
+          <div class="price">550,000 تومان — شیشه 900 گرم</div>
+          <div class="actions">
+            <button class="btn" onclick="addToCart('مربای انجیر',550000)">افزودن به سبد</button>
+          </div>
+        </div>
+      </div>
+      <div class="products">
+        <div class="card">
+          <div class="img" style="background-image:url('img/mor3.jpg')"></div>
+          <div class="title">مربای زردالو</div>
+          <div class="price">500,000 تومان — شیشه 900 گرم</div>
+          <div class="actions">
+            <button class="btn" onclick="addToCart('مربای زردالو',500000)">افزودن به سبد</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="img" style="background-image:url('img/mor4.jpg')"></div>
+          <div class="title">مربای البالو</div>
+          <div class="price">550,000 تومان — شیشه 900 گرم</div>
+          <div class="actions">
+            <!-- اصلاح نام و قیمت -->
+            <button class="btn" onclick="addToCart('مربای البالو',550000)">افزودن به سبد</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="img" style="background-image:url('img/mor5.jpg')"></div>
+          <div class="title">مربای هویج</div>
+          <div class="price">450,000 تومان — شیشه 900 گرم</div>
+          <div class="actions">
+            <!-- اصلاح نام و قیمت -->
+            <button class="btn" onclick="addToCart('مربای هویج',450000)">افزودن به سبد</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="margin-top:22px;">
+      <h3>سبد خرید</h3>
+      <div id="cart" style="background:#fff;padding:14px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.04)">هیچ محصولی در سبد نیست.</div>
+    </section>
+
+    <section class="reviews">
+      <h3>نظر مشتریان</h3>
+      <div class="review">🌟 "مربای شلیل خیلی خوشمزه بود، بسته‌بندی عالی!" — سارا</div>
+      <div class="review">🌟 "کیفیت محصولات فوق‌العاده است، پیشنهاد می‌کنم." — علی</div>
+      <div class="review">🌟 "تحویل سریع و طعم بی‌نظیر!" — نرگس</div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <i class="fas fa-phone"></i> 0938 269 6212
+    </div>
+  </footer>
+
+  <script>
+    // ساعت فارسی
+    function updateClock(){
+      const clockEl = document.getElementById('clock');
+      const now = new Date();
+      const h = String(now.getHours()).padStart(2,'0');
+      const m = String(now.getMinutes()).padStart(2,'0');
+      const s = String(now.getSeconds()).padStart(2,'0');
+      clockEl.textContent = h + ':' + m + ':' + s;
+    }
+    setInterval(updateClock,1000);
+    updateClock();
+
+    // سبد خرید
+    const cartEl = document.getElementById('cart');
+    let cart = [];
+    function addToCart(name,price){
+      cart.push({name,price});
+      renderCart();
+      showAnimation(); // نمایش انیمیشن کارت
+    }
+    function renderCart(){
+      if(cart.length===0){cartEl.textContent='هیچ محصولی در سبد نیست.';return}
+      let html = '<ul style="padding-left:18px;margin:0">';
+      let total = 0;
+      cart.forEach((it,idx)=>{html += `<li style="margin:8px 0">${it.name} — ${it.price.toLocaleString()} تومان <button style="margin-left:10px" onclick="removeItem(${idx})">حذف</button></li>`; total+=it.price});
+      html += `</ul><div style="margin-top:8px;font-weight:700">جمع: ${total.toLocaleString()} تومان</div>`;
+      html += `<div style="margin-top:8px"><button class='btn' onclick='checkout()'>تکمیل خرید</button></div>`;
+      cartEl.innerHTML = html;
+    }
+    function removeItem(i){cart.splice(i,1);renderCart();}
+
+    function checkout(){
+      let address = prompt('لطفا آدرس خود را وارد کنید:');
+      let phone = prompt('لطفا شماره تماس خود را وارد کنید:');
+      let orderText = 'سفارش جدید از سایت RECHAR:\n';
+      cart.forEach(it => { orderText += `- ${it.name} — ${it.price.toLocaleString()} تومان\n`; });
+      orderText += `جمع کل: ${cart.reduce((a,b)=>a+b.price,0).toLocaleString()} تومان\n`;
+      orderText += `آدرس: ${address}\nشماره مشتری: ${phone}\n`;
+      orderText += `برای پرداخت، لطفا مبلغ را به شماره کارت 8775 2952 3378 6104 واریز کنید.`;
+      const waLink = `https://wa.me/989382696212?text=${encodeURIComponent(orderText)}`;
+      window.open(waLink,'_blank');
+      cart = [];
+      renderCart();
+    }
+
+    // انیمیشن کارت‌ها و نظرات
+    function showAnimation(){
+      document.querySelectorAll('.card').forEach((el,i)=>{
+        setTimeout(()=>el.classList.add('show'), i*150);
+      });
+      document.querySelectorAll('.review').forEach((el,i)=>{
+        setTimeout(()=>el.classList.add('show'), i*300);
+      });
+    }
+    window.onload = showAnimation;
+  </script>
+</body>
+</html>
